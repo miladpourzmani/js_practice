@@ -1,63 +1,64 @@
+function logger () {
+    console.log('My name is milad');
+}
+// calling / runnig / invoking function
+logger();
+logger();
+logger();
 
-const firstName = 'milad'
-const job = 'web developer'
-const birthYear = 2008;
-const year = 2037;
-
-
-const milad = "'i'm " + firstName + ', a ' + (year - birthYear)
-+ ' years old ' + job + '!';
-console.log(milad)
-  
-const miladnew = 'im $(firstName), a ${year - birthYear} year old ${job}!';
-
-
-const age = 15;
-
-if (age >= 18) {
-    console.log('sarah can start driving license');
-
-} else{
-    const yearsLeft = 18 - age;
-    console.log('sarah is too young. wait another  {yearsLeft} years :)');
+function fruitProcessor(apples,oranges) {
+    const juice = `juice with ${apples} apples and ${oranges} oranges.`;
+    return juice; 
 }
 
-const massMark = 78;
-const heightMark = 1.69;
-const massJohn = 92;
-const heightJohn = 1.95;
+const applejuice = fruitProcessor(5,0);
+console.log(applejuice)
 
-const BMIMark = massMark / heightMark ** 2;
-const BMIJohn = massJohn / (heightJohn * heightJohn);
-const markhigherBMI = BMIMark > BMIJohn;
+const appleOrangjuice = fruitProcessor(2, 4);
+console.log(appleOrangjuice);
 
-console.log(BMIJohn, markhigherBMI);
+const num = Number('23');
 
-if(BMIMark > BMIJohn) {
-   console.log(`Mark's BMI (${BMIMark}) is higher than John's (${BMIJohn})`);
-} else {
- console.log(`Mark's BMI (${BMIJohn})  is higher than John's (${BMIMark})`);
-}
-
-// type conversion
  
-const inputYear = '1991';
-console.log(Number(inputYear), inputYear);
-console.log(Number(inputYear) + 18);
-
-
-console.log(Number('jonas'));
-console.log(typeof NaN)
-
-console.log(String(23), 23);
-
-// type coercion
-console.log('i am ' + 23 + 'years old')
-console.log('23' - '10' - 3 );
-console.log('23' / '2');
 
 
 
-let n = '1' + 1; // '11'
-n = n - 1;
-console.log(n);
+
+
+
+function calcAge1(birthyeah) {
+    return 2037 - birthyeah ;
+} 
+
+
+const Age1 = calcAge1(1991);
+console.log(Age1);
+
+const calcAge2 = function(birthyeah) {
+    return 2037 -birthyeah;
+}
+
+const age2 = calcAge2(1991);
+
+console.log(Age1, age2);
+
+
+
+
+
+
+const calcAge3 = birthyeah => 2037 - birthyeah;
+const age3 = calcAge3(1991);
+console.log(age3);
+
+
+const year = (birthyeah,firstName)
+=> {
+    const age = 2037 - birthyeah;
+    const retirement = 65 - age;
+    // return retirement;
+    return `${firstName} retires is ${retirement}
+    years`;
+}
+console.log(year(1991, 'milad'));
+console.log(year(1980, 'ali'));
