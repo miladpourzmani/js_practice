@@ -1,10 +1,38 @@
-let seconds = 30;
+let seconds = 40;
+let timerInterval;
 
-let timer = setInterval(function() {
-    console.log(seconds);
-    seconds--;
-    if ( seconds < 0 ) {
-        clearInterval(timer)
-        console.log("!is over")
+const timerDisplay = document.querySelector("#timer");
+const startButton = document.querySelector("#start");
+const stopButton = document.querySelector("#stop");
+
+
+startButton.addEventListener("click", function() {
+
+    if (timerInterval) {
+        return;
     }
-}, 1000);
+
+    timerInterval = setInterval(function() {
+
+        seconds--;
+
+        timerDisplay.textContent = "00:" + seconds;
+
+        if (seconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            timerDisplay.textContent = "Time is over";
+        }
+
+    }, 1000);
+
+});
+
+
+stopButton.addEventListener("click", function() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+});
