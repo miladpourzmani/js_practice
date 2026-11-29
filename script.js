@@ -1,11 +1,8 @@
-function watch( brand, color, price) {
-    this.brand = brand;
-    this.color = color;
-    this.price = price;
-}
-
-const watch1 = new watch("rolex" , "red" , 200)
-const watch2 = new watch("clin" , "black" , 190)
-
-console.log(watch1.brand);
-console.log(watch2.price)
+const date = new Date("2026-12-20")
+console.log(date.getFullYear());
+console.log(date.getMonth() + 1);
+console.log(date.getDate());
+date.setFullYear(2030);
+date.setMonth(2);
+date.setDate(15);
+console.log(date);
